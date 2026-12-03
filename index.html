@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集索引 2000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a gallery wall. Neutral, quiet chrome; the screenshots carry all the colour. One serif headline, one warm accent, everything else grey. */
+:root {
+  --bg: #f4f4f5;
+  --card: #ffffff;
+  --ink: #0d0d0f;
+  --muted: #6c6c73;
+  --line: #e1e1e5;
+  --accent: #f0440a;
+  --veil: rgba(244, 244, 245, .82);
+  --shade: 0 1px 2px rgba(13, 13, 15, .04), 0 12px 32px -12px rgba(13, 13, 15, .18);
+  --font-display: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-body: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0b0c; --card: #151517; --ink: #f3f3f4; --muted: #8e8e96; --line: #27272b; --accent: #ff6a33;
+    --veil: rgba(11, 11, 12, .8);
+    --shade: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -12px rgba(0, 0, 0, .7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0c; --card: #151517; --ink: #f3f3f4; --muted: #8e8e96; --line: #27272b; --accent: #ff6a33;
+  --veil: rgba(11, 11, 12, .8);
+  --shade: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -12px rgba(0, 0, 0, .7);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 900px) { .wrap { padding: 0 32px; } }
+
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.mast strong { color: var(--ink); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.mast strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.hero { padding: 28px 0 32px; display: grid; gap: 18px; }
+@media (min-width: 900px) { .hero { grid-template-columns: auto minmax(240px, 420px); justify-content: space-between; align-items: end; padding: 56px 0 48px; } }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 11.5vw, 104px); line-height: .98; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h1 span { white-space: nowrap; }
+h1 em { font-style: italic; color: var(--accent); font-variant-numeric: lining-nums; }
+.lede { color: var(--muted); max-width: 44ch; margin: 0; font-size: 15px; }
+.lede b { color: var(--ink); font-weight: 500; }
+
+.bar { position: sticky; top: 0; z-index: 10; background: var(--veil); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tools { display: flex; gap: 8px; padding: 10px 0 0; align-items: center; }
+.field { flex: 1; min-width: 0; position: relative; }
+.field svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.field input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px 10px 38px; height: 44px; }
+.field input::placeholder { color: var(--muted); }
+.btn { font: inherit; font-weight: 500; font-size: 14px; white-space: nowrap; color: var(--bg); background: var(--ink); border: 0; border-radius: 999px; padding: 0 16px; height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.icon { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+.chips { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; }
+.chip b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; opacity: .75; font-variant-numeric: tabular-nums; }
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.status { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; color: var(--muted); padding: 16px 0 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 28px 20px; }
+.grid.dense { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+@media (min-width: 640px) { .grid, .grid.dense { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 36px 24px; } .grid.dense { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(4, 1fr); } .grid.dense { grid-template-columns: repeat(6, 1fr); } }
+.grid > li { min-width: 0; }
+
+.card { display: block; color: inherit; text-decoration: none; }
+.shot { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: box-shadow .25s ease, transform .25s ease; }
+.shot img { position: absolute; top: 0; left: 0; width: 500%; max-width: none; height: 100%; display: block; opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.shot img.in { opacity: 1; }
+.shot .ph { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: clamp(36px, 9vw, 64px); color: var(--muted); letter-spacing: -.02em; }
+.shot .ph small { position: absolute; left: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .02em; }
+.shot .no { position: absolute; left: 10px; top: 10px; font-family: var(--font-mono); font-size: 11px; color: #fff; background: rgba(13, 13, 15, .62); border-radius: 999px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.shot .go { position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 500; color: #0d0d0f; background: #fff; border-radius: 999px; padding: 5px 10px; opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+.shot .co { position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 9px; }
+.dense .shot .co { font-size: 10px; padding: 2px 7px; }
+.shot .seen { position: absolute; right: 10px; top: 10px; font-size: 11px; color: #fff; background: rgba(13, 13, 15, .62); border-radius: 999px; padding: 2px 8px; }
+@media (hover: hover) {
+  .card:hover .shot { box-shadow: var(--shade); transform: translateY(-2px); }
+  .card:hover .shot img { transform: scale(1.03); }
+  .card:hover .go { opacity: 1; transform: none; }
+}
+.meta { padding: 10px 2px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; }
+.name { font-weight: 500; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.cat { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.role { grid-column: 1 / -1; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.host { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; opacity: .85; }
+.dense .role, .dense .cat { display: none; }
+.dense .name { font-size: 13px; }
+.dense .shot { border-radius: 8px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more { display: flex; justify-content: center; padding: 36px 0 8px; }
+.more .btn { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.empty { color: var(--muted); padding: 56px 0; text-align: center; }
+footer { color: var(--muted); font-size: 13px; padding: 40px 0 56px; max-width: 72ch; border-top: 1px solid var(--line); margin-top: 40px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .shot, .shot img, .shot .go { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast"><strong>Portfolio Index</strong><span id="mastCount">2000 sites · 13 fields</span></div>
+  <header class="hero">
+    <h1><span><em id="total">2000</em> 个作品集，</span><br><span>一页逛完。</span></h1>
+    <p class="lede">开发者、设计师、插画、动效、摄影、建筑、时尚，还有大厂在职和中文个人网站两个专区。<b>每张图都是对方网站的首屏截图</b>，点一下在新页面打开。</p>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tools">
+      <label class="field" for="q">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="搜索" autocomplete="off" aria-label="搜索">
+      </label>
+      <button class="icon" id="density" type="button" aria-pressed="false" aria-label="切换大图和小图" title="切换大图和小图">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+      </button>
+      <a id="random" class="btn" href="#" target="_blank" rel="noopener noreferrer">随机逛 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按方向筛选"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="status"><span id="count">正在加载…</span><span id="seenInfo"></span></div>
+  <ul class="grid" id="list"></ul>
+  <p class="empty" id="empty" hidden>没有匹配的结果，换个关键词或方向试试。</p>
+  <div class="more"><button class="btn" id="more" type="button" hidden>再看 48 个</button></div>
+  <footer>
+    <p>链接整理自公开的精选列表：GitHub 上的 portfolio-ideas、developer-portfolios、designer-portfolios，以及 Muzli、Colorlib、Site Builder Report 的作品集合集；中文部分来自 GitHub 上的中文独立博客列表，多数是个人网站和博客。大厂在职按对方网站上自己写的在职信息标注，可能没及时更新。截图是 2026 年 12 月自动截取的首屏，个别网站截到的是加载动画或 Cookie 提示；网站之后改版或下线，截图不会跟着变。职业描述沿用来源的英文原文。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CATS = [
+    ["all", "全部"], ["big", "大厂在职"], ["zh", "中文"], ["dev", "开发者"], ["ux", "UI/UX · 产品"], ["graphic", "平面 · 品牌"], ["illus", "插画"],
+    ["motion", "动效 · 3D"], ["photo", "摄影"], ["film", "影像"], ["art", "艺术"], ["ind", "工业设计"], ["arch", "建筑 · 室内"], ["fash", "时尚 · 造型"], ["write", "文案 · 营销"], ["studio", "工作室"]
+  ];
+  var LABEL = {}; CATS.forEach(function (c) { LABEL[c[0]] = c[1]; });
+  var PAGE = 48, data = [], view = [], shown = 0, cat = "all", seen = {}, dense = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $("list"), q = $("q"), more = $("more");
+
+  try { seen = JSON.parse(localStorage.getItem("pf-seen") || "{}") || {}; } catch (e) { seen = {}; }
+  try { dense = localStorage.getItem("pf-dense") === "1"; } catch (e) {}
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function pad(n) { return ("000" + n).slice(-4); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function initials(n) { var p = n.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/); return ((p[0] || "")[0] || "") + ((p[1] || "")[0] || ""); }
+
+  function placeholder(shot, d) {
+    var ph = el("div", "ph", initials(d.n).toUpperCase());
+    ph.appendChild(el("small", null, "暂无预览"));
+    shot.insertBefore(ph, shot.firstChild);
+  }
+
+  function cardFor(d) {
+    var li = el("li");
+    var a = el("a", "card");
+    a.href = d.u; a.target = "_blank"; a.rel = "noopener noreferrer";
+    var shot = el("div", "shot");
+    if (d.s) {
+      // Five screenshots share one image file; show this entry's fifth of it.
+      var img = new Image();
+      img.alt = d.n + " 的网站截图"; img.loading = "lazy"; img.decoding = "async"; img.width = 2800; img.height = 350;
+      img.style.left = (-100 * d.p) + "%";
+      img.style.transformOrigin = ((d.p + 0.5) / 5 * 100) + "% 50%";
+      img.onload = function () { img.classList.add("in"); };
+      img.onerror = function () { img.remove(); placeholder(shot, d); };
+      img.src = "s/" + ("00" + d.s).slice(-3) + ".webp";
+      shot.appendChild(img);
+    } else { placeholder(shot, d); }
+    shot.appendChild(el("span", "no", pad(d.i)));
+    if (d.b) shot.appendChild(el("span", "co", d.b));
+    if (seen[d.i]) shot.appendChild(el("span", "seen", "已看"));
+    shot.appendChild(el("span", "go", "打开网站 ↗"));
+    a.appendChild(shot);
+    var m = el("div", "meta");
+    m.appendChild(el("div", "name", d.n));
+    m.appendChild(el("div", "cat", LABEL[d.c] || ""));
+    if (d.r) m.appendChild(el("div", "role", d.r));
+    m.appendChild(el("div", "host", d.h));
+    a.appendChild(m);
+    a.addEventListener("click", function () {
+      if (!seen[d.i]) { seen[d.i] = 1; save("pf-seen", JSON.stringify(seen)); shot.appendChild(el("span", "seen", "已看")); seenInfo(); }
+    });
+    li.appendChild(a);
+    return li;
+  }
+
+  function renderMore() {
+    var frag = document.createDocumentFragment();
+    var end = Math.min(shown + PAGE, view.length);
+    for (var i = shown; i < end; i++) frag.appendChild(cardFor(view[i]));
+    list.appendChild(frag);
+    shown = end;
+    more.hidden = shown >= view.length;
+    if (!more.hidden) more.textContent = "再看 " + Math.min(PAGE, view.length - shown) + " 个";
+  }
+
+  function seenInfo() {
+    var n = Object.keys(seen).length;
+    $("seenInfo").textContent = n ? "已看过 " + n + " 个" : "";
+  }
+
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    view = data.filter(function (d) {
+      if (cat === "big") { if (!d.b) return false; }
+      else if (cat === "zh") { if (!d.z) return false; }
+      else if (cat !== "all" && d.c !== cat) return false;
+      return !term || d.k.indexOf(term) !== -1;
+    });
+    list.textContent = ""; shown = 0;
+    $("empty").hidden = view.length > 0;
+    $("count").textContent = (cat === "all" && !term) ? "全部 " + data.length + " 个" : "找到 " + view.length + " 个，共 " + data.length + " 个";
+    renderMore();
+    pickRandom();
+  }
+
+  function pickRandom() {
+    var pool = view.length ? view : data;
+    if (pool.length) $("random").href = pool[Math.floor(Math.random() * pool.length)].u;
+  }
+  $("random").addEventListener("click", function () { setTimeout(pickRandom, 50); });
+
+  function setDense(v) {
+    dense = v; list.classList.toggle("dense", v);
+    $("density").setAttribute("aria-pressed", v ? "true" : "false");
+  }
+  $("density").addEventListener("click", function () { setDense(!dense); save("pf-dense", dense ? "1" : "0"); });
+  setDense(dense);
+
+  function chips() {
+    var counts = { all: data.length };
+    data.forEach(function (d) { counts[d.c] = (counts[d.c] || 0) + 1; if (d.b) counts.big = (counts.big || 0) + 1; if (d.z) counts.zh = (counts.zh || 0) + 1; });
+    var box = $("chips");
+    CATS.forEach(function (c) {
+      var b = el("button", "chip"); b.type = "button";
+      b.setAttribute("aria-pressed", c[0] === cat ? "true" : "false");
+      b.appendChild(document.createTextNode(c[1]));
+      b.appendChild(el("b", null, counts[c[0]] || 0));
+      b.addEventListener("click", function () {
+        cat = c[0];
+        Array.prototype.forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        apply();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  var t;
+  q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(apply, 120); });
+  more.addEventListener("click", renderMore);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !more.hidden) renderMore(); }, { rootMargin: "800px" }).observe(more);
+  }
+
+  fetch("portfolios.json").then(function (r) { return r.json(); }).then(function (rows) {
+    data = rows.map(function (d, i) {
+      d.i = i + 1; d.h = host(d.u);
+      d.k = (d.n + " " + d.r + " " + d.h + " " + (LABEL[d.c] || "") + " " + (d.b || "")).toLowerCase();
+      return d;
+    });
+    $("total").textContent = data.length;
+    chips(); seenInfo(); apply();
+  }).catch(function () {
+    $("count").textContent = "数据没有加载出来，请刷新页面重试。";
+  });
+})();
+</script>
+</body>
+</html>
