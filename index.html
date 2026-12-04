@@ -43,16 +43,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 @media (min-width: 900px) { .wrap { padding: 0 32px; } }
 
 .mast { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
-.mast strong { color: var(--ink); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
-.mast strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.mast strong { color: var(--ink); font-weight: 500; }
 
-.hero { padding: 28px 0 32px; display: grid; gap: 18px; }
-@media (min-width: 900px) { .hero { grid-template-columns: auto minmax(240px, 420px); justify-content: space-between; align-items: end; padding: 56px 0 48px; } }
-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 11.5vw, 104px); line-height: .98; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-h1 span { white-space: nowrap; }
-h1 em { font-style: italic; color: var(--accent); font-variant-numeric: lining-nums; }
-.lede { color: var(--muted); max-width: 44ch; margin: 0; font-size: 15px; }
-.lede b { color: var(--ink); font-weight: 500; }
 
 .bar { position: sticky; top: 0; z-index: 10; background: var(--veil); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tools { display: flex; gap: 8px; padding: 10px 0 0; align-items: center; }
@@ -115,10 +107,6 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 56px; max-width: 
 <body>
 <div class="wrap">
   <div class="mast"><strong>Portfolio Index</strong><span id="mastCount">2000 sites · 13 fields</span></div>
-  <header class="hero">
-    <h1><span><em id="total">2000</em> 个作品集，</span><br><span>一页逛完。</span></h1>
-    <p class="lede">开发者、设计师、插画、动效、摄影、建筑、时尚，还有大厂在职和中文个人网站两个专区。<b>每张图都是对方网站的首屏截图</b>，点一下在新页面打开。</p>
-  </header>
 </div>
 
 <div class="bar">
@@ -282,7 +270,6 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 56px; max-width: 
       d.k = (d.n + " " + d.r + " " + d.h + " " + (LABEL[d.c] || "") + " " + (d.b || "")).toLowerCase();
       return d;
     });
-    $("total").textContent = data.length;
     chips(); seenInfo(); apply();
   }).catch(function () {
     $("count").textContent = "数据没有加载出来，请刷新页面重试。";
